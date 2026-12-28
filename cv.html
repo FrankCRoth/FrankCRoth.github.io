@@ -76,7 +76,7 @@
     .role-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .role-heading h3 { margin: 0; font-size: 15px; line-height: 1.45; }
     .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .role-org { margin: 3px 0 8px; color: var(--accent); font-size: 13px; font-weight: 650; }
+    .experience-org { margin: -7px 0 21px 15px; color: var(--accent); font-size: 14px; font-weight: 650; }
     .role p { margin: 0 0 9px; color: var(--body); font-size: 14px; }
     .role p:last-child { margin-bottom: 0; }
     .role ul { display: grid; gap: 7px; margin: 9px 0 0; padding-left: 18px; color: var(--body); font-size: 14px; }
@@ -90,6 +90,9 @@
     .education-item h3 { margin: 0; font-size: 14px; }
     .education-meta { margin: 2px 0 7px; color: var(--muted); font-size: 13px; }
     .education-item p { margin: 6px 0 0; color: var(--body); font-size: 13px; }
+    .cas-list { margin: 6px 0 0; padding-left: 19px; color: var(--body); font-size: 13px; }
+    .cas-list li { margin: 3px 0; }
+    .cas-list li::marker { color: var(--accent); }
     .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
     .tag-list li { padding: 5px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--body); font-size: 12px; line-height: 1.4; }
     .skill-group { margin: 0 0 15px; }
@@ -141,9 +144,9 @@
 
         <section class="card" aria-labelledby="experience-title">
           <h2 class="section-title" id="experience-title">Professional experience</h2>
+          <p class="experience-org">Swiss Re · Zurich, Switzerland</p>
           <article class="role">
             <div class="role-heading"><h3>Senior Product &amp; Engineering Manager — Data &amp; Architecture</h3><span class="date">Apr 2026 — Present</span></div>
-            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
             <p>Set priorities for Risk Management's Data &amp; Analytics platforms and continue to run the Architecture &amp; DevSecOps Center of Expertise. Took on interim product responsibility in December 2025.</p>
             <ul>
               <li><strong>Agentic AI:</strong> Designed a retrieval-augmented generation (RAG) architecture linking documents to structured risk data. Lead the proof of concept from design through evaluation, covering hybrid search, source citations and SharePoint access rules.</li>
@@ -155,7 +158,6 @@
           </article>
           <article class="role">
             <div class="role-heading"><h3>CoE Lead — IT Architecture &amp; DevSecOps Engineering</h3><span class="date">Jul 2021 — Apr 2026</span></div>
-            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
             <ul>
               <li><strong>Architecture governance:</strong> Established the Center of Expertise (CoE), introduced architecture reviews and mentored architects and engineers on secure software delivery.</li>
               <li><strong>Technology strategy:</strong> Defined the target architecture for Risk Management, led Microsoft Azure modernization initiatives and supported the SPIRE transformation programme.</li>
@@ -163,12 +165,10 @@
           </article>
           <article class="role">
             <div class="role-heading"><h3>Cloud Solution Architect</h3><span class="date">Mar 2020 — Jun 2021</span></div>
-            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
             <p>Designed and implemented an Azure workbench for analysts. Managed external engineers and oversaw product development and daily operations.</p>
           </article>
           <article class="role">
             <div class="role-heading"><h3>Expert System Engineer</h3><span class="date">Jan 2014 — Mar 2020</span></div>
-            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
             <ul>
               <li>Designed the architecture for a new risk analytics and modelling platform.</li>
               <li>Automated VMware infrastructure, developed REST APIs with Python and Flask and integrated a Kubernetes container service.</li>
@@ -203,7 +203,12 @@
             <p class="education-meta"><a href="https://mas-aid.ethz.ch/masaid.html" target="_blank" rel="noopener noreferrer">ETH Zürich</a> · 2024 — present</p>
             <p>Planned master's thesis: Retrieval-augmented generation with Apertus (first half of 2027).</p>
             <p><a href="https://github.com/FrankCRoth/loan_default_predication_project" target="_blank" rel="noopener noreferrer">MAS AI team project: Loan Default Prediction</a> — a machine-learning pipeline assessing loan defaults, fairness across demographic groups and explainable predictions.</p>
-            <p><strong>Certificates of Advanced Studies:</strong> Artificial Intelligence and Software Development; Data and Machine Learning; Cloud and Mobile Computing.</p>
+            <p><strong>Certificates of Advanced Studies:</strong></p>
+            <ul class="cas-list">
+              <li>CAS in Artificial Intelligence and Software Development</li>
+              <li>CAS in Data and Machine Learning</li>
+              <li>CAS in Cloud and Mobile Computing</li>
+            </ul>
           </div>
           <div class="education-item">
             <h3>Bachelor of Arts in Business Administration</h3>
