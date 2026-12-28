@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f6f5" />
+  <title>Curriculum Vitae | Frank Roth</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6f5;
+      --surface: #fff;
+      --surface-muted: #f7f9f8;
+      --ink: #192e38;
+      --body: #34464d;
+      --muted: #687a7f;
+      --accent: #08736a;
+      --accent-soft: #e5f3ef;
+      --border: #dce7e4;
+      --shadow: 0 14px 40px rgba(24, 45, 59, .08);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111827;
+      --surface: #1f2937;
+      --surface-muted: #182433;
+      --ink: #f3f4f6;
+      --body: #d6dee5;
+      --muted: #aab8c4;
+      --accent: #70d0bc;
+      --accent-soft: #203b3b;
+      --border: #364656;
+      --shadow: 0 14px 40px rgba(0, 0, 0, .22);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: #111827;
+        --surface: #1f2937;
+        --surface-muted: #182433;
+        --ink: #f3f4f6;
+        --body: #d6dee5;
+        --muted: #aab8c4;
+        --accent: #70d0bc;
+        --accent-soft: #203b3b;
+        --border: #364656;
+        --shadow: 0 14px 40px rgba(0, 0, 0, .22);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 20px 48px; background: var(--page); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .page { max-width: 1080px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin: 0 auto 18px; }
+    .home-link { font-weight: 650; }
+    .theme-toggle { padding: 9px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; padding: 42px 46px; border-radius: 18px; background: linear-gradient(125deg, #153f4a, #08736a); color: #fff; box-shadow: var(--shadow); }
+    .hero::after { position: absolute; right: -70px; bottom: -175px; width: 370px; height: 370px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 78px rgba(255,255,255,.025); content: ""; pointer-events: none; }
+    .eyebrow { margin: 0 0 8px; color: #b8e8dd; font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .hero h1 { margin: 0; font: 500 clamp(2.5rem, 6vw, 4rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .hero-role { margin: 10px 0 0; color: #e2f4ef; font-size: 18px; }
+    .contact-list { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px 20px; margin: 25px 0 0; padding: 0; list-style: none; font-size: 14px; }
+    .contact-list a { color: #fff; }
+    .contact-list li { color: #eef8f5; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .85fr); gap: 22px; margin-top: 22px; align-items: start; }
+    .main-column, .side-column { display: grid; gap: 22px; }
+    .card { padding: 25px 27px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    .section-title { display: flex; align-items: center; gap: 11px; margin: 0 0 17px; font-size: 17px; letter-spacing: .01em; }
+    .section-title::before { width: 4px; height: 18px; border-radius: 2px; background: var(--accent); content: ""; }
+    .summary { margin: 0; color: var(--body); }
+    .role { position: relative; margin: 0 0 22px; padding-left: 19px; border-left: 1px solid var(--border); }
+    .role:last-child { margin-bottom: 0; }
+    .role::before { position: absolute; top: 6px; left: -5px; width: 9px; height: 9px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); content: ""; }
+    .role-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    .role-heading h3 { margin: 0; font-size: 15px; line-height: 1.45; }
+    .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .role-org { margin: 3px 0 8px; color: var(--accent); font-size: 13px; font-weight: 650; }
+    .role p { margin: 0 0 9px; color: var(--body); font-size: 14px; }
+    .role p:last-child { margin-bottom: 0; }
+    .role ul { display: grid; gap: 7px; margin: 9px 0 0; padding-left: 18px; color: var(--body); font-size: 14px; }
+    .role li::marker { color: var(--accent); }
+    .compact-item { margin: 0 0 14px; }
+    .compact-item:last-child { margin-bottom: 0; }
+    .compact-item h3 { margin: 0; font-size: 14px; }
+    .compact-item p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .education-item { padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid var(--border); }
+    .education-item:last-child { padding: 0; margin: 0; border: 0; }
+    .education-item h3 { margin: 0; font-size: 14px; }
+    .education-meta { margin: 2px 0 7px; color: var(--muted); font-size: 13px; }
+    .education-item p { margin: 6px 0 0; color: var(--body); font-size: 13px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .tag-list li { padding: 5px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--body); font-size: 12px; line-height: 1.4; }
+    .skill-group { margin: 0 0 15px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group h3 { margin: 0 0 7px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    .footer { margin-top: 22px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 760px) { .content-grid { grid-template-columns: 1fr; } .side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { body { padding: 16px 12px 32px; } .hero { padding: 30px 24px; } .card { padding: 21px 20px; } .side-column { grid-template-columns: 1fr; } .role-heading { display: block; } .date { display: block; margin-top: 3px; } }
+    @media print {
+      :root, :root[data-theme="dark"] { color-scheme: light; --page: #fff; --surface: #fff; --surface-muted: #f7f9f8; --ink: #192e38; --body: #34464d; --muted: #687a7f; --accent: #08736a; --accent-soft: #e5f3ef; --border: #dce7e4; --shadow: none; }
+      body { padding: 0; background: #fff; font-size: 11pt; }
+      .page { max-width: none; }
+      .topbar, .theme-toggle { display: none; }
+      .hero { padding: 25px 30px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .content-grid { grid-template-columns: minmax(0, 1.65fr) minmax(220px, .85fr); gap: 12px; margin-top: 12px; }
+      .main-column, .side-column { gap: 12px; }
+      .card { padding: 15px 17px; box-shadow: none; break-inside: avoid; }
+      .role { break-inside: avoid; }
+      .footer { margin-top: 12px; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="Page navigation">
+      <a class="home-link" href="index.html">← Home</a>
+      <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1>Frank Roth</h1>
+      <p class="hero-role">Senior Product &amp; Engineering Manager</p>
+      <ul class="contact-list">
+        <li>Zurich, Switzerland</li>
+        <li><a href="tel:+41765332900">+41 76 533 2900</a></li>
+        <li><a href="mailto:frankroth@mac.com">frankroth@mac.com</a></li>
+        <li><a href="https://www.linkedin.com/in/frankcroth" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </header>
+
+    <div class="content-grid">
+      <main class="main-column">
+        <section class="card" aria-labelledby="summary-title">
+          <h2 class="section-title" id="summary-title">Professional summary</h2>
+          <p class="summary">Engineering manager and enterprise architect with 25+ years in insurance, banking and consulting. At Swiss Re, I manage a 23-person team across Switzerland, Bratislava and India. I established the Architecture &amp; DevSecOps Center of Expertise and now lead an agentic AI proof of concept for Risk Management.</p>
+        </section>
+
+        <section class="card" aria-labelledby="experience-title">
+          <h2 class="section-title" id="experience-title">Professional experience</h2>
+          <article class="role">
+            <div class="role-heading"><h3>Senior Product &amp; Engineering Manager — Data &amp; Architecture</h3><span class="date">Apr 2026 — Present</span></div>
+            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
+            <p>Set priorities for Risk Management's Data &amp; Analytics platforms and continue to run the Architecture &amp; DevSecOps Center of Expertise. Took on interim product responsibility in December 2025.</p>
+            <ul>
+              <li><strong>Agentic AI:</strong> Designed a retrieval-augmented generation (RAG) architecture linking documents to structured risk data. Lead the proof of concept from design through evaluation, covering hybrid search, source citations and SharePoint access rules.</li>
+              <li><strong>Self-service infrastructure:</strong> Helped simplify data package deployment. From November 2025 to November 2026, the Data Services programme cut the minimum wait for production infrastructure from 14 days to same-day readiness.</li>
+              <li><strong>Data integration:</strong> Coordinated readiness checks for 15 Data Integration Hub packages. The programme completed this milestone in May 2026.</li>
+              <li><strong>Workforce planning:</strong> Developed 2027 staffing scenarios for a team that includes line managers and external staff, addressing supplier capacity, operational continuity and knowledge transfer.</li>
+              <li><strong>Cloud governance:</strong> Reviewed platform APIs and assessed how to manage Azure security scanning costs by defining scan scope in infrastructure as code.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-heading"><h3>CoE Lead — IT Architecture &amp; DevSecOps Engineering</h3><span class="date">Jul 2021 — Apr 2026</span></div>
+            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
+            <ul>
+              <li><strong>Architecture governance:</strong> Established the Center of Expertise (CoE), introduced architecture reviews and mentored architects and engineers on secure software delivery.</li>
+              <li><strong>Technology strategy:</strong> Defined the target architecture for Risk Management, led Microsoft Azure modernization initiatives and supported the SPIRE transformation programme.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-heading"><h3>Cloud Solution Architect</h3><span class="date">Mar 2020 — Jun 2021</span></div>
+            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
+            <p>Designed and implemented an Azure workbench for analysts. Managed external engineers and oversaw product development and daily operations.</p>
+          </article>
+          <article class="role">
+            <div class="role-heading"><h3>Expert System Engineer</h3><span class="date">Jan 2014 — Mar 2020</span></div>
+            <p class="role-org">Swiss Re · Zurich, Switzerland</p>
+            <ul>
+              <li>Designed the architecture for a new risk analytics and modelling platform.</li>
+              <li>Automated VMware infrastructure, developed REST APIs with Python and Flask and integrated a Kubernetes container service.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="card" aria-labelledby="earlier-title">
+          <h2 class="section-title" id="earlier-title">Earlier experience</h2>
+          <div class="compact-item"><h3>Senior Consultant — Server Automation · BMC Software</h3><p>Zurich, Switzerland · Oct 2012 — Dec 2013</p><p>Designed enterprise automation solutions using BMC Server Automation and Cloud Lifecycle Management; developed Python extensions.</p></div>
+          <div class="compact-item"><h3>AVP — System Architect &amp; Engineering · Credit Suisse</h3><p>Zurich, Switzerland · Feb 2008 — Oct 2012</p><p>Led provisioning automation architecture, rolled out a global software distribution platform and managed offshore testing teams. Completed a six-month assignment with Credit Suisse Securities LLC in New York (Jul–Dec 2010).</p></div>
+          <div class="compact-item"><h3>Consultant · Santix AG</h3><p>Zurich, Switzerland · Feb 2005 — Jan 2008</p><p>Designed and implemented software distribution infrastructure for Swiss banks.</p></div>
+          <div class="compact-item"><h3>Owner and Consultant · Roth Consultancy</h3><p>Oct 2004 — Jan 2005</p></div>
+          <div class="compact-item"><h3>Consultant · NCB Informationstechnik</h3><p>Jul 2002 — Oct 2004</p></div>
+          <div class="compact-item"><h3>Consultant · Cenit AG</h3><p>Jan 1998 — Jun 2002</p></div>
+          <div class="compact-item"><h3>Technical Support Engineer · Lacoda Computersystem GmbH</h3><p>1996 — 1997</p></div>
+        </section>
+      </main>
+
+      <aside class="side-column">
+        <section class="card" aria-labelledby="skills-title">
+          <h2 class="section-title" id="skills-title">Core skills</h2>
+          <ul class="tag-list">
+            <li>Engineering management</li><li>Product strategy</li><li>Enterprise architecture</li><li>Data platforms</li><li>Cloud modernization</li><li>AI architecture</li><li>Capacity planning</li><li>Supplier management</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="education-title">
+          <h2 class="section-title" id="education-title">Education</h2>
+          <div class="education-item">
+            <h3>Master of Advanced Studies in AI and Digital Technology</h3>
+            <p class="education-meta"><a href="https://mas-aid.ethz.ch/masaid.html" target="_blank" rel="noopener noreferrer">ETH Zürich</a> · 2024 — present</p>
+            <p>Planned master's thesis: Retrieval-augmented generation with Apertus (first half of 2027).</p>
+            <p><a href="https://github.com/FrankCRoth/loan_default_predication_project" target="_blank" rel="noopener noreferrer">MAS AI team project: Loan Default Prediction</a> — a machine-learning pipeline assessing loan defaults, fairness across demographic groups and explainable predictions.</p>
+            <p><strong>Certificates of Advanced Studies:</strong> Artificial Intelligence and Software Development; Data and Machine Learning; Cloud and Mobile Computing.</p>
+          </div>
+          <div class="education-item">
+            <h3>Bachelor of Arts in Business Administration</h3>
+            <p class="education-meta">Euro-FH Hamburg · 2004 — 2009</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="technical-title">
+          <h2 class="section-title" id="technical-title">Technical skills</h2>
+          <div class="skill-group"><h3>Cloud &amp; infrastructure</h3><ul class="tag-list"><li>Microsoft Azure</li><li>Kubernetes</li><li>VMware</li><li>Infrastructure as Code</li></ul></div>
+          <div class="skill-group"><h3>Software engineering</h3><ul class="tag-list"><li>Python</li><li>Flask</li><li>REST APIs</li><li>DevSecOps</li><li>Server automation</li></ul></div>
+          <div class="skill-group"><h3>AI &amp; data</h3><ul class="tag-list"><li>Agentic RAG</li><li>Embeddings</li><li>Hybrid retrieval</li><li>Machine learning</li><li>Data integration</li></ul></div>
+        </section>
+
+        <section class="card" aria-labelledby="languages-title">
+          <h2 class="section-title" id="languages-title">Languages</h2>
+          <div class="compact-item"><h3>German</h3><p>Native</p></div>
+          <div class="compact-item"><h3>English</h3><p>Professional</p></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer">Curriculum vitae · Frank Roth</footer>
+  </div>
+
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    let hasThemeOverride = false;
+    let savedTheme = null;
+
+    try {
+      savedTheme = localStorage.getItem("theme");
+    } catch (error) {
+      console.warn("Could not read the saved theme preference.", error);
+    }
+
+    const applyTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    };
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+      hasThemeOverride = true;
+      applyTheme(savedTheme);
+    } else {
+      applyTheme(systemTheme.matches ? "dark" : "light");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      hasThemeOverride = true;
+      applyTheme(theme);
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (error) {
+        console.warn("Could not save the theme preference.", error);
+      }
+    });
+
+    systemTheme.addEventListener("change", (event) => {
+      if (!hasThemeOverride) applyTheme(event.matches ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
