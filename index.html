@@ -65,6 +65,10 @@
     p { line-height:1.6; color:var(--body-text); }
     a { color:var(--link); text-decoration:none; }
     a:hover { text-decoration:underline; }
+    .site-nav { display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--pill-border); }
+    .site-nav a { padding:0.45rem 0.75rem; border-radius:6px; color:var(--body-text); font-size:0.95rem; }
+    .site-nav a:hover { background:var(--pill-bg); text-decoration:none; }
+    .site-nav a[aria-current="page"] { background:var(--pill-bg); color:var(--text); font-weight:600; }
     .links { margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap; }
     .link-pill { padding:0.45rem 0.7rem; background:var(--pill-bg); border-radius:6px; border:1px solid var(--pill-border); font-size:0.95rem; }
     .project-card { border:1px solid var(--pill-border); border-radius:8px; padding:1.25rem; background:var(--card-bg); }
@@ -80,6 +84,10 @@
 </head>
 <body>
   <div class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="cv.html">Curriculum Vitae</a>
+    </nav>
     <header>
       <div>
         <h1>Frank C. Roth</h1>
@@ -95,7 +103,6 @@
         <a class="link-pill" href="https://www.swissre.com" target="_blank" rel="noopener noreferrer">Swiss Re</a>
         <a class="link-pill" href="https://mas-aid.ethz.ch/masaid.html" target="_blank" rel="noopener noreferrer">ETH MAS: AI & Digital Technology</a>
         <a class="link-pill" href="https://www.linkedin.com/in/frankcroth/?originalSubdomain=ch" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="link-pill" href="cv.html">Curriculum Vitae</a>
       </div>
     </section>
 
