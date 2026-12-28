@@ -9,11 +9,18 @@
     .container { max-width:840px; margin:0 auto; background:#fff; padding:2rem; border-radius:8px; box-shadow:0 6px 20px rgba(13,38,59,0.08); }
     header { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:1.6rem; }
+    h2 { margin:2rem 0 0.75rem; font-size:1.25rem; }
     .subtitle { color:#555; margin-top:0.25rem; font-size:0.95rem; }
     p { line-height:1.6; color:#222; }
     a { color:#0a66c2; text-decoration:none; }
+    a:hover { text-decoration:underline; }
     .links { margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap; }
     .link-pill { padding:0.45rem 0.7rem; background:#f1f5f9; border-radius:6px; border:1px solid #e6eef7; font-size:0.95rem; }
+    .project-card { border:1px solid #e6eef7; border-radius:8px; padding:1.25rem; background:#fbfdff; }
+    .project-card h3 { margin:0 0 0.5rem; font-size:1.05rem; }
+    .project-card p { margin:0.25rem 0 0.75rem; }
+    .project-tags { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .project-tag { padding:0.25rem 0.55rem; border-radius:999px; background:#eef4fb; color:#36536f; font-size:0.85rem; }
     footer { margin-top:2rem; font-size:0.9rem; color:#666; }
   </style>
 </head>
@@ -34,6 +41,21 @@
         <a class="link-pill" href="https://mas-aid.ethz.ch/masaid.html" target="_blank" rel="noopener noreferrer">ETH MAS: AI & Digital Technology</a>
         <a class="link-pill" href="https://www.linkedin.com/in/frankcroth/?originalSubdomain=ch" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
+    </section>
+
+    <section>
+      <h2>AI Projects</h2>
+      <article class="project-card">
+        <h3><a href="https://github.com/FrankCRoth/loan_default_predication_project" target="_blank" rel="noopener noreferrer">Loan Default Prediction</a></h3>
+        <p>An end-to-end machine learning project for predicting whether a loan application will default. The project covers data cleaning and preprocessing, class imbalance, fairness and bias monitoring, model comparison, and interpretable outputs.</p>
+        <div class="project-tags">
+          <span class="project-tag">Machine Learning</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Jupyter</span>
+          <span class="project-tag">Fairness</span>
+          <span class="project-tag">Model Interpretability</span>
+        </div>
+      </article>
     </section>
 
     <footer>
